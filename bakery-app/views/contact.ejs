@@ -1,0 +1,166 @@
+<%- include('partials/header') %>
+
+<style>
+/* HERO SECTION */
+.contact-hero {
+    background: linear-gradient(to right, #d2691e, #d2691e);
+    color: white;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.contact-hero h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.contact-hero p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* MAIN CONTAINER */
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px 20px;
+    background: #f9f6f2;
+}
+
+/* FORM BOX */
+.contact-form {
+    background: #fff;
+    padding: 25px;
+    width: 380px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.contact-form h2 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #8e5a3c;
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 12px;
+    background: #8e5a3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background: #6d442d;
+}
+
+/* INFO BOX */
+.contact-info {
+    background: #fff;
+    padding: 25px;
+    width: 320px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.contact-info h2 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.contact-info p {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.contact-info strong {
+    color: #8e5a3c;
+}
+
+/* MAP SECTION */
+.map {
+    width: 100%;
+    padding: 40px 20px;
+    text-align: center;
+    background: #ecf0f1;
+}
+
+.map iframe {
+    width: 90%;
+    height: 300px;
+    border: none;
+    border-radius: 10px;
+}
+</style>
+
+<!-- HERO -->
+<div class="contact-hero">
+    <h1>Contact XM Bakery</h1>
+    <p>Fresh bread, cakes & pastries made with love — reach us anytime</p>
+</div>
+
+<!-- CONTACT SECTION -->
+<div class="contact-container">
+
+    <!-- FORM -->
+    <div class="contact-form">
+        <h2>Send Us a Message</h2>
+
+        <form action="/contact" method="POST">
+            <input type="text" name="name" placeholder="Your Full Name" required>
+            <input type="email" name="email" placeholder="Your Email Address" required>
+            <input type="text" name="subject" placeholder="Subject (e.g. Cake Order)" required>
+            <textarea name="message" rows="5" placeholder="Write your message or order details..." required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+    <!-- INFO -->
+    <div class="contact-info">
+        <h2>Bakery Info</h2>
+
+        <p><strong>Email:</strong> info@xmbakery.com</p>
+        <p><strong>Phone:</strong> +250 788 000 000</p>
+        <p><strong>Location:</strong> Kigali, Rwanda</p>
+        <p><strong>Working Hours:</strong> Mon - Sat (7:00 AM - 8:00 PM)</p>
+
+        <hr style="margin:15px 0;">
+
+        <p><strong>Delivery:</strong> Available in Kigali</p>
+        <p><strong>Orders:</strong> Cakes, Bread, Pastries</p>
+    </div>
+
+</div>
+
+<!-- MAP -->
+<div class="map">
+    <h2>Find Us</h2>
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31894.0!2d30.0619!3d-1.9441!2m3!1f0!2f0!3f0!3m2!1i1024!2i768"
+        allowfullscreen="">
+    </iframe>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,167 @@
+<%- include('partials/header') %>
+
+<style>
+.about-hero {
+    background: linear-gradient(to right, #d2691e, #d2691e);
+    color: white;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.about-hero h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.about-hero p {
+    font-size: 18px;
+}
+
+/* GENERAL SECTION */
+.about-section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.about-section h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #555;
+}
+
+/* VALUES */
+.values {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.value-card {
+    background: #fff8f2;
+    padding: 25px;
+    width: 260px;
+    border-radius: 12px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+}
+
+.value-card h3 {
+    color: #8e5a3c;
+}
+
+/* TEAM */
+.team {
+    background: #f4f6f9;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.team h2 {
+    margin-bottom: 30px;
+}
+
+.team-members {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.member {
+    width: 200px;
+}
+
+.member img {
+    width: 100%;
+    border-radius: 50%;
+    border: 4px solid #8e5a3c;
+}
+
+.member h4 {
+    margin: 10px 0 5px;
+    color: #2c3e50;
+}
+
+.member p {
+    color: #777;
+}
+</style>
+
+<!-- HERO -->
+<div class="about-hero">
+    <h1>About XM Bakery</h1>
+    <p>Freshly baked happiness, crafted with love every day</p>
+</div>
+
+<!-- STORY -->
+<div class="about-section">
+    <h2>Our Story</h2>
+    <p>
+        XM Bakery started as a small local bakery with a passion for creating
+        fresh, delicious, and high-quality baked goods. Today, we proudly serve
+        our community with a wide range of breads, cakes, and pastries made from
+        the finest ingredients.
+    </p>
+</div>
+
+<!-- VALUES -->
+<div class="about-section">
+    <h2>Our Values</h2>
+
+    <div class="values">
+        <div class="value-card">
+            <h3>Freshness</h3>
+            <p>We bake daily to ensure every product is fresh and tasty.</p>
+        </div>
+
+        <div class="value-card">
+            <h3>Quality</h3>
+            <p>We use high-quality ingredients for the best results.</p>
+        </div>
+
+        <div class="value-card">
+            <h3>Customer Care</h3>
+            <p>Your satisfaction is our top priority every day.</p>
+        </div>
+    </div>
+</div>
+
+<!-- TEAM -->
+<div class="team">
+    <h2>Our Bakers</h2>
+
+    <div class="team-members">
+        <div class="member">
+            <img src="https://via.placeholder.com/150" alt="Baker">
+            <h4>John Doe</h4>
+            <p>Head Baker</p>
+        </div>
+
+        <div class="member">
+            <img src="https://via.placeholder.com/150" alt="Baker">
+            <h4>Jane Smith</h4>
+            <p>Pastry Chef</p>
+        </div>
+
+        <div class="member">
+            <img src="https://via.placeholder.com/150" alt="Baker">
+            <h4>David Lee</h4>
+            <p>Cake Specialist</p>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

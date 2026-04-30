@@ -1,0 +1,99 @@
+<%- include('partials/header') %>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg,  #d7b9a4, #d7b9a4);
+    }
+
+    .login-container {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        background: #fff;
+        padding: 30px;
+        width: 350px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    .login-card h2 {
+        margin-bottom: 20px;
+        color: #243b55;
+    }
+
+    .login-form input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .login-form input:focus {
+        border-color: #243b55;
+        box-shadow: 0 0 5px rgba(36,59,85,0.5);
+    }
+
+    .login-form button {
+        width: 100%;
+        padding: 12px;
+        background: #243b55;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .login-form button:hover {
+        background: #141e30;
+    }
+
+    .register-text {
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    .register-text a {
+        color: #243b55;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .register-text a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h2>Login</h2>
+
+        <form action="/login" method="POST" class="login-form">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="register-text">
+            No account? <a href="/register">Register here</a>
+        </p>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>
