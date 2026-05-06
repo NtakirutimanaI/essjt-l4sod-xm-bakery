@@ -17,9 +17,7 @@ app.use(session({
   saveUninitialized: true
 }));
 
-// ================= AUTH MIDDLEWARE =================
-
-// Check if logged in
+// ================= AUTH =================
 function isAuthenticated(req, res, next) {
   if (req.session.user) {
     next();
@@ -36,133 +34,194 @@ function isManager(req, res, next) {
     res.send("Access Denied: Manager Only");
   }
 }
+// ================= HOME =================
+app.get("/", (req, res) => res.render("home"));
+app.get("/about", (req, res) => res.render("about"));
+app.get("/services", (req, res) => res.render("services"));
+app.get("/contact", (req, res) => res.render("contact"));
 
-// ================= HOME PAGES =================
+// ================= AUTH PAGES =================
+app.get("/login", (req, res) => res.render("login"));
+app.get("/register", (req, res) => res.render("register"));
+app.get("/dashboard", isAuthenticated, (req, res) => res.render("dashboard"));
 
-app.get("/", (req, res) => {
-  res.render("home");
-});
+app.get("/products", isAuthenticated, (req, res) => res.render("products"));
+app.get("/product-in", isAuthenticated, (req, res) => res.render("product-in"));
+app.get("/product-out", isAuthenticated, (req, res) => res.render("product-out"));
+app.get("/orders", isAuthenticated, (req, res) => res.render("orders"));
 
-app.get("/about", (req, res) => {
-  res.render("about");
-});
-
-app.get("/services", (req, res) => {
-  res.render("services");
-});
-
-app.get("/contact", (req, res) => {
-  res.render("contact");
-});
-
-// ================= AUTH ROUTES (BASIC PLACEHOLDERS) =================
-
-app.get("/login", (req, res) => {
-  res.render("login", {title: "Login"});
-});
-
-
-app.get("/register", (req, res) => {
-    res.render("register");
-});
-
-app.get("/dashboard", (req, res) => {
-    res.render("dashboard");
-});
-
-app.get("/products", (req, res) => {
-    res.render("products");
-});
-
-app.get("/product-in", (req, res) => {
-    res.render("product-in");
-});
-
-app.get("/product-out", (req, res) => {
-    res.render("product-out");
-});
-
-app.get("/orders", (req, res) => {
-    res.render("orders");
-});
-
+// ================= USERS =================
 app.get("/users", (req, res) => {
-    res.render("users");
-});
 
-// logout
-app.get("/logout", (req, res) => {
-   req.session.destroy((err) => {
+   const sql = "SELECT * FROM users ORDER BY id DESC";
+
+   db.query(sql, (err, results) => {
+
       if (err) {
-         return res.send("Logout failed");
+         console.log("DB ERROR:", err);
+         return res.send("Error fetching users");
       }
-      res.redirect("/login");
+
+      return res.render("users", { users: results || [] });
+
    });
+
 });
 
-app.post("/register", async(req, res) => {
-   const {name, email, password} = req.body;
-   
-   try{
-      //hash pass
-      const hashedPassword =  await bcrypt.hash(password,10);
+// ================= DELETE USER =================
+app.get("/users/delete/:id", (req, res) => {
 
-      
-   const sql = "INSERT INTO users (name, email, password) VALUES (?,?,?)";
+   const id = req.params.id;
 
-   db.query(sql, [name, email, hashedPassword], (err, result) =>{
-        if(err){
-          console.log("Insert error:",err);
-          return res.send("Registration failed");
-        } else {
-          console.log("User registered successfully");
-          res.redirect("/login");
-        }
+   const sql = "DELETE FROM users WHERE id = ?";
+
+   db.query(sql, [id], (err) => {
+
+      if (err) {
+         console.log("Delete error:", err);
+         return res.send("Error deleting user");
+      }
+
+      res.redirect("/users");
 
    });
 
-   } catch(err){
-     console.log("Hashing error:", err);
-     res.send("Error in Processing a Request");
+});
+
+// ================= EDIT USER PAGE (FIXED ROUTE) =================
+app.get("/edit-user/:id", (req, res) => {
+
+   const id = req.params.id;
+
+   const sql = "SELECT * FROM users WHERE id = ?";
+
+   db.query(sql, [id], (err, result) => {
+
+      if (err) {
+         console.log(err);
+         return res.send("Error fetching user");
+      }
+
+      res.render("edit-user", {
+         user: result[0]
+      });
+
+   });
+
+});
+
+// ================= UPDATE USER =================
+app.post("/update-user/:id", (req, res) => {
+
+   const id = req.params.id;
+
+   const { name, email, role } = req.body;
+
+   const sql = `
+      UPDATE users
+      SET name=?, email=?, role=?
+      WHERE id=?
+   `;
+
+   db.query(sql, [name, email, role, id], (err) => {
+
+      if (err) {
+         console.log(err);
+         return res.send("Update failed");
+      }
+
+      res.redirect("/users");
+
+   });
+
+});
+
+//Form for adding Product
+app.get("/products/add-product", isAuthenticated, (req, res) => {
+
+   res.render("add-product");
+
+});
+//Insert Products
+app.post("/products/add", isAuthenticated, (req, res) => {
+   const { name, price, category, quantity } = req.body;
+
+   if (!name || !price || !category || !quantity) {
+      return res.send("All fields are required");
    }
+
+   if (isNaN(price) || isNaN(quantity)) {
+      return res.send("Price and quantity must be numbers");
+   }
+
+   const sql = "INSERT INTO products (name, price, category, quantity) VALUES (?,?,?,?)";
+
+   db.query(sql, [name, price, category, quantity], (err) => {
+      if (err) {
+         console.log("Insert product error:", err);
+         return res.send("Failed to add product");
+      }
+
+      res.redirect("/products");
+   });
 });
 
+// ================= REGISTER =================
+app.post("/register", async (req, res) => {
+
+   const { name, email, password } = req.body;
+
+   const hashedPassword = await bcrypt.hash(password, 10);
+
+   const sql = "INSERT INTO users (name, email, password, role) VALUES (?,?,?, 'client')";
+
+   db.query(sql, [name, email, hashedPassword], (err) => {
+
+      if (err) {
+         console.log(err);
+         return res.send("Registration failed");
+      }
+
+      res.redirect("/login");
+
+   });
+});
+
+// ================= LOGIN =================
 app.post("/login", (req, res) => {
+
    const { email, password } = req.body;
 
    const sql = "SELECT * FROM users WHERE email = ?";
 
    db.query(sql, [email], async (err, result) => {
-      if (err) {
-         console.log("Query error:", err);
-         return res.send("Login failed");
-      }
 
-      if (result.length === 0) {
-         return res.send("User not found");
-      }
+      if (err) return res.send("Login error");
+
+      if (result.length === 0) return res.send("User not found");
 
       const user = result[0];
 
-      try {
-         const match = await bcrypt.compare(password, user.password);
+      const match = await bcrypt.compare(password, user.password);
 
-         if (match) {
-            console.log("Login successful");
-            res.redirect("/dashboard");
-         } else {
-            res.send("Incorrect password");
-         }
-
-      } catch (err) {
-         console.log("Compare error:", err);
-         res.send("Login error");
+      if (match) {
+         req.session.user = user;
+         res.redirect("/dashboard");
+      } else {
+         res.send("Wrong password");
       }
+
    });
 });
 
-const PORT = 3000;
+// ================= LOGOUT =================
+app.get("/logout", (req, res) => {
+   req.session.destroy(() => {
+      res.redirect("/login");
+   });
+});
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+// ================= SERVER =================
+app.listen(3000, () => {
+   console.log("Server running on http://localhost:3000");
 });

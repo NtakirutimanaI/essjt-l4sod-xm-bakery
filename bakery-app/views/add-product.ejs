@@ -1,0 +1,90 @@
+<%- include('partials/header2') %>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 20px;
+        color: #2c3e50;
+    }
+
+    .container {
+        width: 95%;
+        margin: auto;
+        margin-top: 20px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #27ae60;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #219150;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-bottom: 10px;
+        background: #2c3e50;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .back-btn:hover {
+        background: #1a252f;
+    }
+</style>
+
+<h2>Add Product</h2>
+
+<div class="container">
+
+<a href="/products" class="back-btn">← Back</a>
+
+<form action="/products/add" method="POST">
+
+    <label>Name</label>
+    <input type="text" name="name" required>
+
+    <label>Price</label>
+    <input type="number" name="price" required>
+
+    <label>Category</label>
+    <input type="text" name="category" required>
+
+    <label>Quantity</label>
+    <input type="number" name="quantity" required>
+
+    <button type="submit">Add Product</button>
+
+</form>
+
+</div>

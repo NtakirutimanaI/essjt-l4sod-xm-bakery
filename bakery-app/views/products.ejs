@@ -1,1 +1,30 @@
 <%- include('partials/header2') %>
+
+<style>
+body{
+    font-family: Arial;
+    background-color: #f4f6f9;
+    margin: 0;
+}
+
+/* Button style based on your theme */
+.btn-add {
+    background: #d2691e;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    margin: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-add:hover {
+    background: #b85a18;
+}
+</style>
+
+<a href="/products/add" class="btn-add">
+    + Add Product
+</a>
